@@ -281,3 +281,6 @@ body { background: var(--page-bg); color: var(--text); }
   h1,h2,h3,h4,p,li,dt,dd,figcaption { color:#16385f!important; }
   .site-header,.site-footer,.page-hero,.product-hero,.article-header,.section,.paper-section,.signal-journey,.creative-services { background:#fff!important; }
 }
+
+/* Legal identity line under the copyright notice in every footer. */
+.footer-meta { display: flex; flex-direction: column; gap: 4px; }
