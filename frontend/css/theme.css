@@ -284,3 +284,10 @@ body { background: var(--page-bg); color: var(--text); }
 
 /* Legal identity line under the copyright notice in every footer. */
 .footer-meta { display: flex; flex-direction: column; gap: 4px; }
+
+/* "In the news" block on the Sadak Sujhav page and case study. */
+.news-block { border-top: 1px solid var(--line); padding-top: 32px; margin-top: 40px; }
+.section-sm > .container > .news-block:first-child { border-top: 0; padding-top: 0; margin-top: 0; }
+.news-block h2, .news-block h3 { margin: 10px 0 12px; }
+.news-block p { color: var(--muted); max-width: 640px; }
+.news-links { list-style: none; padding: 0; margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 14px 28px; }
