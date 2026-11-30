@@ -291,3 +291,23 @@ body { background: var(--page-bg); color: var(--text); }
 .news-block h2, .news-block h3 { margin: 10px 0 12px; }
 .news-block p { color: var(--muted); max-width: 640px; }
 .news-links { list-style: none; padding: 0; margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 14px 28px; }
+
+/* Homepage proof strip under the Sadak Sujhav showcase. */
+.work-proof { margin-top: 36px; padding-top: 32px; border-top: 1px solid var(--line); display: grid; gap: 28px; }
+.work-built-for { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin: 0; font-size: 18px; font-weight: 650; color: var(--text); }
+.work-built-for .eyebrow { margin: 0; }
+.work-stats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.work-stats li { display: flex; flex-direction: column; gap: 6px; }
+.work-stats strong { font-size: 34px; line-height: 1.1; font-weight: 750; color: var(--brand); }
+.work-stats span { font-size: 14px; color: var(--muted); }
+.work-remark { margin: 0; padding: 24px 28px; background: var(--surface-card); border: 1px solid var(--line); border-radius: 18px; }
+.work-remark blockquote { margin: 0; }
+.work-remark blockquote p { margin: 0; font-size: 18px; line-height: 1.6; color: var(--text); }
+.work-remark figcaption { margin-top: 12px; font-size: 13px; color: var(--muted); }
+.work-proof .source-note { margin: 0; }
+@media (max-width: 640px) {
+  .work-stats { grid-template-columns: 1fr; gap: 18px; }
+  .work-stats strong { font-size: 28px; }
+  .work-remark { padding: 20px; }
+  .work-remark blockquote p { font-size: 16px; }
+}
