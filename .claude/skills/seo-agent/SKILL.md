@@ -47,9 +47,13 @@ to last time" parts of each phase below, but still create both.
   on the site's actual content/industry and note it needs the user's confirmation).
 - Web search each target query. Identify who currently ranks/gets cited and note what their
   pages do differently (structure, depth, freshness, schema, backlinks — whatever's visible).
-- If `gsc_property` is configured in `config.yml` and Search Console credentials are
-  available in this environment (see `references/gsc-integration.md`), pull real Search
-  Analytics data: which queries the site already gets impressions/clicks for, even at low
+- Search Console data is pulled before you start, by `scripts/gsc_pull.py` in the workflow,
+  into `.gsc-data/latest.json`. Read its `status` first: `ok` means real data (search
+  queries/pages for the last and previous 28 days, sitemaps, index status per sitemap URL);
+  anything else says exactly what is missing — report that status, don't guess. The key is
+  never in your environment, so don't look for it. The repo is public: never commit the raw
+  click or impression counts from this file (positions and which queries appear are fine).
+  With that data, use real Search Analytics: which queries the site already gets impressions/clicks for, even at low
   positions — this is more reliable than guesswork and often surfaces queries nobody thought
   to target. Pull indexing status for key pages too.
 - If GSC isn't connected yet, note that as a recommendation (it unlocks real feedback data —

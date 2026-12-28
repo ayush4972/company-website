@@ -24,18 +24,31 @@ jobs:
         with:
           fetch-depth: 0
 
+      # Pull Search Console data here, outside Claude, so the key never reaches the agent.
+      # Writes .gsc-data/latest.json (gitignored) with a "status" field; never fails the run.
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Pull Search Console data
+        continue-on-error: true
+        env:
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+        run: |
+          pip install --quiet google-auth requests
+          python scripts/gsc_pull.py
+
       # Official Anthropic action — wraps headless Claude Code, wires up GitHub context,
       # and handles the PR/commit plumbing. Verify current inputs at
       # https://github.com/anthropics/claude-code-action before relying on this in
       # production; the action evolves and flags can change.
       - name: Run SEO agent skill
         uses: anthropics/claude-code-action@v1
-        env:
-          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          prompt: "Run the seo-agent skill for this repository."
+          prompt: "Run the seo-agent skill for this repository. Search Console data for this run is in .gsc-data/latest.json (read its status field first)."
           claude_args: "--allowedTools Bash,Read,Write,Edit,Grep,Glob --permission-mode acceptEdits --permission-prompts none"
 
       # Notes:

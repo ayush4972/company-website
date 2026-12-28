@@ -23,3 +23,6 @@
 # Dependencies
 node_modules/
 .vercel/
+
+# Search Console data pulled by the SEO workflow (internal figures, never commit)
+.gsc-data/
