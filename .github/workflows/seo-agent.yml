@@ -9,7 +9,12 @@ name: SEO Agent — Weekly Run
 on:
   schedule:
     - cron: "15 3 * * 1"   # every Monday 03:15 UTC = 9:00am Nepal time (UTC+5:45)
-  workflow_dispatch: {}     # lets you trigger it manually from the Actions tab too
+  workflow_dispatch:        # lets you trigger it manually from the Actions tab too
+    inputs:
+      gsc_only:
+        description: "Only test the Search Console pull (skip the Claude run)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -44,6 +49,7 @@ jobs:
       # https://github.com/anthropics/claude-code-action before relying on this in
       # production; the action evolves and flags can change.
       - name: Run SEO agent skill
+        if: ${{ !inputs.gsc_only }}
         uses: anthropics/claude-code-action@v1
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}

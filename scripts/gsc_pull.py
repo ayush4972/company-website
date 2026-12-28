@@ -27,6 +27,16 @@ def write(data):
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=1, ensure_ascii=False)
     print(f"gsc_pull: status={data.get('status')} -> {OUT}")
+    if data.get("detail"):
+        print(f"gsc_pull: detail={data['detail']}")
+    # Counts only - the figures themselves stay out of the public Actions log.
+    for name, win in (data.get("search") or {}).items():
+        print(f"gsc_pull: {name} rows: " + ", ".join(
+            f"{k}={len(v) if isinstance(v, list) else v}" for k, v in win.items() if k not in ("start", "end")))
+    if isinstance(data.get("inspection"), dict):
+        verdicts = [v.get("verdict") or v.get("error") for v in data["inspection"].values()]
+        print(f"gsc_pull: inspected {len(verdicts)} URLs: " + ", ".join(
+            f"{x}={verdicts.count(x)}" for x in sorted(set(map(str, verdicts)))))
 
 
 def config_property():
